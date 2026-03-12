@@ -1,0 +1,111 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "clean-tester",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "clean",
+        "${workspaceFolder}/H1CS.csproj"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build-tester",
+      "type": "process",
+      "command": "dotnet",
+      "dependsOn": [
+        "clean-tester"
+      ],
+      "dependsOrder": "sequence",
+      "args": [
+        "build",
+        "${workspaceFolder}/H1CS.csproj"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "clean-client",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "clean",
+        "${workspaceFolder}/ClientApp.csproj"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build-client",
+      "type": "process",
+      "command": "dotnet",
+      "dependsOn": [
+        "clean-client"
+      ],
+      "dependsOrder": "sequence",
+      "args": [
+        "build",
+        "${workspaceFolder}/ClientApp.csproj"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "clean-server",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "clean",
+        "${workspaceFolder}/ServerApp.csproj"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build-server",
+      "type": "process",
+      "command": "dotnet",
+      "dependsOn": [
+        "clean-server"
+      ],
+      "dependsOrder": "sequence",
+      "args": [
+        "build",
+        "${workspaceFolder}/ServerApp.csproj"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "run-tester",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/H1CS.csproj"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build-all-and-run-tester",
+      "dependsOn": [
+        "build-tester",
+        "build-client",
+        "build-server",
+        "run-tester"
+      ],
+      "dependsOrder": "sequence"
+    },
+    {
+      "label": "build-all",
+      "dependsOn": [
+        "build-tester",
+        "build-client",
+        "build-server"
+      ],
+      "dependsOrder": "sequence",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}

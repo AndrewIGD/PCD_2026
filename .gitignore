@@ -1,0 +1,44 @@
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# Build outputs / logs
+*.log
+
+# Rider / JetBrains
+.idea/
+
+# VS Code (keep workspace settings optional; ignore typical local files)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# OS cruft
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+**/packages/*
+
+# Test results / coverage
+TestResults/
+*.coverage
+*.coveragexml
+coverage/
+coverage.*/
+quiche
+
