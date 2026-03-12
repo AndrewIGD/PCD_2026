@@ -1,0 +1,3 @@
+[submodule "Quic.NET"]
+	path = Quic.NET
+	url = https://github.com/Vect0rZ/Quic.NET.git
